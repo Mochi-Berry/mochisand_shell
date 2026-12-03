@@ -1,0 +1,16 @@
+{
+  "name": "mochisand_shell",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "script/index.js",
+  "license": "MIT",
+  "description": "Playground Aman (pasir kerang) untuk BerryBot: prefix ms>> (JS) / mst>> (TS). Import + fetch HTTP BOLEH; OS/terminal/fs/process DITOLAK 3 lapis. Non-blocking IO.",
+  "keywords": ["mochiberry", "berrybot", "sandbox", "isolation", "playground"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mochi-Berry/mochisand_shell.git"
+  },
+  "engines": {
+    "mochiberry": ">=0.0.4-alpha"
+  }
+}

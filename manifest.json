@@ -1,0 +1,59 @@
+{
+  "name": "mochisand_shell",
+  "version": "1.0.0",
+  "type": "js-framework",
+  "description": "Playground Aman BerryBot: prefix ms>> (JavaScript) dan mst>> (TypeScript). Import + fetch/download BOLEH; akses OS/terminal/fs/read-write DITOLAK 3 lapis. Non-blocking: bot tetap melayani pesan selama eksekusi.",
+  "status": "verified",
+  "entry_point": "script/index.js",
+  "host_face": "node_modules/mochisand_shell",
+  "chat_prefixes": ["ms>>", "mst>>"],
+  "dependencies": {
+    "native_realms": [
+      "mochi_modules/mochisandbox.dll"
+    ],
+    "native_http": [
+      "mochi_modules/mochiws.dll"
+    ],
+    "native_tooling": [
+      "bin/mbts_strip.exe"
+    ],
+    "engine": "BERRY_ENGINE_BIN (default E:/bcf/mochiberry/build_manual/mbjs.exe)",
+    "watchdog": "BERRY_MS_POWERSHELL (default C:/Windows/System32/WindowsPowerShell/v1.0/powershell.exe)"
+  },
+  "env_knobs": {
+    "BERRY_ENGINE_BIN": "engine (proses anak runner)",
+    "BERRY_MS_NODE_MODULES": "lokasi mochifs/mochinode",
+    "BERRY_MS_MOCHI_MODULES": "lokasi mochisandbox.dll / mochiws.dll",
+    "BERRY_MS_POWERSHELL": "watchdog"
+  },
+  "js_files": [
+    "script/index.js",
+    "bridge.js",
+    "policy.js",
+    "paths.js",
+    "sandbox/runner.mjs",
+    "watch.ps1",
+    "sandbox/node_modules/node-fetch/index.js"
+  ],
+  "api": {
+    "run": "run(source, {mode:'js'|'ts', timeoutMs:number, allowedPackages:string[]}) -> {printed, ok, result, error, killed, ms}",
+    "banner": "banner(mode) -> string",
+    "helpText": "helpText() -> string",
+    "policy": "policy() -> {allow, deny, layers}"
+  },
+  "security_layers": [
+    "policy.js checkSource (gerbang statis di host + diulang di proses anak)",
+    "proses anak mbjs.exe + watchdog PowerShell (cwd terkunci, Kill per-PID)",
+    "realm mochisandbox strict:true (QuickJS runtime+context terpisah)"
+  ],
+  "known_limits": [
+    "URL fetch harus literal (di-prefetch host sebelum eksekusi)",
+    "watchdog memerlukan PowerShell; tanpa itu eksekusi jalan tanpa batas waktu (dilaporkan MS_NO_WATCHDOG)",
+    "setiap run stateless (tidak ada variabel yang bertahan antar pesan)",
+    "export * as ns from belum di-rewrite (bentuk jarang; export * from sudah)"
+  ],
+  "tests": [
+    "mochiberry/selftest.js section 'mochisand_shell (ms>> / mst>>)' — 19 checks",
+    "scripts/ms-prodtest.mjs — 9 kasus copy-and-run"
+  ]
+}

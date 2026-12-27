@@ -103,7 +103,7 @@ let _native = null;
 async function nativeGet(url) {
     if (!_native) {
         const { loadNative } = await getMochinode();
-        _native = await loadNative('mochiws.dll', paths.MOCHI_MODULES);
+        _native = await loadNative('mochiws', paths.MOCHI_MODULES);
     }
     const raw = String(_native.httpGet(String(url)));
     const statusKey = '"status":';
